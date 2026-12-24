@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "answerText",
+  "position": {
+    "x": 20,
+    "y": 635,
+    "z": 10000,
+    "width": 1240,
+    "height": 80,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Answer: YES. Late deliveries clearly lower ratings. 62% of late orders got a 1 or 2 star review, compared with only 9% of on-time orders. Tip for the business: give realistic delivery dates and warn customers early when an order is running late. Data: Brazilian E-Commerce Public Dataset by Olist (Kaggle).",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

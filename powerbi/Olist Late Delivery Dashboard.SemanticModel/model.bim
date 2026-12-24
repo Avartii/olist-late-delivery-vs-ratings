@@ -1,0 +1,171 @@
+{
+  "name": "Olist Late Delivery",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "Delivery Reviews",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_state",
+            "dataType": "string",
+            "sourceColumn": "customer_state",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "purchase_date",
+            "dataType": "dateTime",
+            "sourceColumn": "purchase_date",
+            "summarizeBy": "none",
+            "formatString": "General Date"
+          },
+          {
+            "name": "delivered_date",
+            "dataType": "dateTime",
+            "sourceColumn": "delivered_date",
+            "summarizeBy": "none",
+            "formatString": "General Date"
+          },
+          {
+            "name": "estimated_date",
+            "dataType": "dateTime",
+            "sourceColumn": "estimated_date",
+            "summarizeBy": "none",
+            "formatString": "General Date"
+          },
+          {
+            "name": "purchase_month",
+            "dataType": "string",
+            "sourceColumn": "purchase_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "delivery_days",
+            "dataType": "int64",
+            "sourceColumn": "delivery_days",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "days_late",
+            "dataType": "int64",
+            "sourceColumn": "days_late",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "is_late",
+            "dataType": "string",
+            "sourceColumn": "is_late",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "delivery_group",
+            "dataType": "string",
+            "sourceColumn": "delivery_group",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "review_score",
+            "dataType": "int64",
+            "sourceColumn": "review_score",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "is_bad_review",
+            "dataType": "int64",
+            "sourceColumn": "is_bad_review",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "is_five_star",
+            "dataType": "int64",
+            "sourceColumn": "is_five_star",
+            "summarizeBy": "none",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Delivery Reviews",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"D:\\Olist-Late-Delivery-vs-Ratings\\files\\data\\clean\\olist_delivery_reviews.csv\"), [Delimiter=\",\", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"order_id\", type text}, {\"customer_state\", type text}, {\"purchase_date\", type datetime}, {\"delivered_date\", type datetime}, {\"estimated_date\", type datetime}, {\"purchase_month\", type text}, {\"delivery_days\", Int64.Type}, {\"days_late\", Int64.Type}, {\"is_late\", type text}, {\"delivery_group\", type text}, {\"review_score\", Int64.Type}, {\"is_bad_review\", Int64.Type}, {\"is_five_star\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Orders",
+            "expression": "COUNTROWS('Delivery Reviews')",
+            "formatString": "#,0",
+            "description": "Number of orders"
+          },
+          {
+            "name": "Avg Rating",
+            "expression": "AVERAGE('Delivery Reviews'[review_score])",
+            "formatString": "0.00",
+            "description": "Average star rating, 1 (worst) to 5 (best)"
+          },
+          {
+            "name": "Orders that arrived late",
+            "expression": "DIVIDE(CALCULATE(COUNTROWS('Delivery Reviews'), 'Delivery Reviews'[is_late] = \"Late\"), COUNTROWS('Delivery Reviews'))",
+            "formatString": "0.0%",
+            "description": "Share of orders delivered after the promised date"
+          },
+          {
+            "name": "Avg rating when on time",
+            "expression": "CALCULATE(AVERAGE('Delivery Reviews'[review_score]), 'Delivery Reviews'[is_late] = \"On time\")",
+            "formatString": "0.00",
+            "description": "Average stars for orders that arrived on time or early"
+          },
+          {
+            "name": "Avg rating when late",
+            "expression": "CALCULATE(AVERAGE('Delivery Reviews'[review_score]), 'Delivery Reviews'[is_late] = \"Late\")",
+            "formatString": "0.00",
+            "description": "Average stars for orders that arrived late"
+          },
+          {
+            "name": "% bad reviews (1-2 stars)",
+            "expression": "AVERAGE('Delivery Reviews'[is_bad_review])",
+            "formatString": "0.0%",
+            "description": "Share of 1 or 2 star reviews"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Delivery Reviews\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}
